@@ -1,0 +1,58 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<Author>
+<style>
+    .imagestudent{
+        width :20% ;
+        height : 20% ;
+        text_align :end ;
+   }
+</style>
+
+<h1>The List Of Author</h1>
+<a href = "~/Author/Create"><button type="button" class="btn btn-primary btn-lg">Create Author</button></a>
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th scope="col">Author ID</th>
+      <th scope="col">Author Name</th>
+      <th scope="col">BirthDate</th>
+      <th scope="col">Age</th>
+      <th scope="col">Address</th>
+      <th scope="col">Department Id</th>
+      <th scope="col">Gender</th>
+      <th scope="col">Count Of Articles</th>
+      <th scope="col">Is Not Deleted</th>
+      <th scope="col">Icon</th>
+      
+
+</tr>
+  </thead>
+  <tbody>
+        @foreach (var item in Model)
+        {
+        <tr class="table-active">
+            <th scope="row">@item.Id</th>
+            <td>@item.Name</td>
+            <td>@item.BirthDate</td>
+            <td>@item.Age</td>
+            <td>@item.Address</td>
+            <td>@(item.Department?.Id ?? 0)</td>
+            <td>@item.Gender</td>
+            <td>@(item.AuthorArticl?.Count() ?? 0)</td>
+            <td>@item.IsNotDeleted</td>
+            <td>
+                <a href="~/Author/GetAuthorById?id=@item.Id">
+                    <i class="fa fa-eye" aria-hidden="true"></i>
+                </a>
+            </td>
+                
+
+        </tr>
+        }
+
+  </tbody>
+</table>

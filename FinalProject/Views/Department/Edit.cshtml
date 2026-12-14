@@ -1,0 +1,42 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    var authorlist = ViewBag.authorlist as List<Author>;
+}
+@model Department 
+<form method="post" action="~/Department/Update">
+  <fieldset>
+    <legend>Edit Department</legend>
+    <input name="id" value="@Model.Id" readonly/>
+    <div>
+      <label for="Name" class="form-label mt-4">Name</label>
+      <input type="text" class="form-control" id="Name"  placeholder="Enter  Name" name ="Name" value = "@Model.Name">
+    </div>
+       <div>
+      <label for="DateCreate" class="form-label mt-4">DateCreate</label>
+      <input type="date" class="form-control" id="DateCreate"  placeholder="Enter DateCreate" name ="DateCreate" value ="@(Model?.DateCreate.ToString("yyyy-MM-dd"))">
+    </div>
+
+        <div>
+      <label for="ManagerId " class="form-label mt-4"> ManagerId</label>
+      <input type="ManagerId " class="form-control" id="ManagerId"  placeholder="Enter ManagerId" name="ManagerId " value ="@Model.ManagerId">
+    </div>
+
+
+    <div>
+    <label for="ManagerId" class="form-label mt-4">Manager Name</label>
+
+    <select class="form-select"  name="ManagerId">
+                @foreach (var item in authorlist)
+                {
+                               <option value="@item.Id">@item.Name</option> 
+                }
+            </select>
+</div>
+
+      <button type="submit" class="btn btn-primary mt-5">Update</button>
+
+</form>
+
+

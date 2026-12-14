@@ -1,0 +1,42 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    var author = ViewBag.Author as Author; 
+}
+@model List<Department>
+<a href = "~/Department/Create"><button type="button" class="btn btn-primary btn-lg">Create Department</button></a>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Department Name</th>
+      <th scope="col">DateCreate</th>
+      <th scope="col">Manager Id</th>
+      <th scope="col">Number Of Author</th>
+      <th scope="col">Number Of Articles</th>
+      <th scope="col">Is Not Deleted</th>
+
+       <th scope="col">Icon</th>
+    </tr>
+  </thead>
+    @foreach (var item in Model)
+    {
+                <tr class="table-active">
+                  <th scope="row">@item.Id</th>
+                  <td>@item.Name</td>
+                      <td>@item.DateCreate</td>
+                          <td>@item.ManagerId</td>
+                                 <td>@(item.Authors?.Count() ?? 0)</td>
+                            <td>@(item.Articles?.Count() ?? 0)</td>
+                                    <td>@item.IsNotDeleted</td>
+                                   <td><a href="~/Department/GetDepartmentById?id=@item.Id"><i class="fa fa-eye" aria-hidden="true"></i></a></td>
+
+
+
+                </tr>
+
+    }
+
+</table>
+

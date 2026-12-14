@@ -1,0 +1,19 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model Subject
+<form method="post" action="~/Subject/Update">
+  <fieldset>
+    <legend>Edit Department</legend>
+    <input name="id" value="@Model.Id" readonly/>
+    <div>
+      <label for="Name" class="form-label mt-4">Name</label>
+      <input type="text" class="form-control" id="Name"  placeholder="Enter  Name" name ="Name" value = "@Model.Name">
+    </div>
+
+      <button type="submit" class="btn btn-primary mt-5">Update</button>
+
+</form>
+

@@ -1,0 +1,53 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@ 
+@{
+    var author = ViewBag.Author as Author; 
+}
+@model List<Department>
+<form method="post" action="~/Author/CreateAuthor">
+  <fieldset>
+    <legend>Create New Author</legend>
+    <div>
+      <label for="Name" class="form-label mt-4">Name</label>
+      <input type="text" class="form-control" id="Name"  placeholder="Enter full Name" name ="Name" value = "@author.Name">
+    </div>
+       <div>
+      <label for="BirthDate" class="form-label mt-4">BirthDate</label>
+      <input type="date" class="form-control" id="BirthDate"
+       placeholder="Enter BirthDate" name="BirthDate"
+       value="@(author?.BirthDate.ToString("yyyy-MM-dd"))">
+       </div>
+    @* <div>
+      <label for="BirthDate" class="form-label mt-4">BirthDate</label>
+      <input type="text" class="form-control" id="BirthDate"  placeholder="Enter BirthDate " name ="BirthDate" value = "@author.BirthDate">
+    </div> *@ 
+       <div>
+      <label for="Address" class="form-label mt-4">Address</label>
+      <input type="text" class="form-control" id="Address"  placeholder="Enter Address" name="Address" value ="@author.Address">
+    </div>
+<div class="mb-3">
+    <label asp-for="@author.Gender" class="form-label mt-4"></label>
+    <select asp-for="@author.Gender" class="form-control" asp-items="Html.GetEnumSelectList<Gender>()"></select>
+   
+</div>
+    <div>
+    <label for="DepartmentId" class="form-label mt-4">Department Name</label>
+    <select name="DepartmentId" id="DepartmentId" class="form-select" value= "@author?.DepartmentId" onselect="@author.Department">
+        <option value="">-- Select Department --</option>
+                @foreach (var item in Model)
+                {
+                    <option value="@item.Id">@item.Name</option>
+                }
+    </select>
+</div>
+    <div>
+    <label for="IsNotDeleted" class="form-label mt-4">Is Not Deleted</label>
+    <input type="checkbox" id="IsNotDeleted" name="IsNotDeleted" @(author?.IsNotDeleted == true ? "checked" : "") />
+ 
+</div>
+
+      <button type="submit" class="btn btn-primary mt-5">Submit</button>
+
+</form>
+

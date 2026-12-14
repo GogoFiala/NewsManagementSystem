@@ -1,0 +1,51 @@
+﻿
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+
+@{
+    var article = ViewBag.Article as Article;
+    var subject = ViewBag.Subject as List<Subject>;
+    }
+@model List<Department>
+<form method="post" action="~/Article/CreateArticle">
+  <fieldset>
+    <legend>Create New Article</legend>
+    <div>
+      <label for="Name" class="form-label mt-4">Name</label>
+      <input type="text" class="form-control" id="Name"  placeholder="Enter full Name" name ="Name" value = "@article.Name">
+    </div>
+      <div>
+      <label for="image" class="form-label mt-4">image</label>
+      <input type="text" class="form-control" id="image"  placeholder="Enter image" name="image" value ="@article?.image">
+      <small id="emailHelp" class="form-text text-muted">Please Write The Text Image exampe enter p.jpg =>facility -  e.jpg =>economy - f.jpg=>football -  a.jpg=>art - t.jpg=>technology - h.jpg=>healthy - l.jpg=>learning - en.jpg=>environment - s.jpg=>society</small>
+    </div>
+    <div>
+    <label for="DepId" class="form-label mt-4">Department Name</label>
+    <select name="DepId" id="DepId" class="form-select" value= "@article?.DepId" onselect="@article.Department">
+        <option value="">-- Select Department --</option>
+                @foreach (var item in Model)
+                {
+                        <option value="@item.Id">@item.Name</option>
+                }
+    </select>
+</div>
+<div>
+    <label for="SubjectId" class="form-label mt-4">Subject Name</label>
+    <select name="SubjectId" id="SubjectId" class="form-select" value= "@article?.SubjectId" onselect="@article.Subject">
+        <option value="">-- Select Subject --</option>
+                @foreach (var item in subject)
+                {
+                            <option value="@item.Id">@item.Name</option>
+                }
+    </select>
+</div>
+
+    <div>
+    <label for="IsNotDeleted" class="form-label mt-4">Is Not Deleted</label>
+    <input type="checkbox" id="IsNotDeleted" name="IsNotDeleted" @(article?.IsNotDeleted == true ? "checked" : "") />
+
+</div>
+
+
+      <button type="submit" class="btn btn-primary mt-5">Submit</button>
+
+</form>

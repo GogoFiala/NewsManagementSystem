@@ -1,0 +1,36 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<Subject>
+<a href = "~/Subject/Create"><button type="button" class="btn btn-primary btn-lg">Create Subject</button></a>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Subject Name</th>
+      <th scope="col">Number Of Article</th>
+      <th scope="col">Is Not Deleted</th>
+
+       <th scope="col">Icon</th>
+    </tr>
+  </thead>
+    @foreach (var item in Model)
+    {
+                    <tr class="table-active">
+                      <th scope="row">@item.Id</th>
+                      <td>@item.Name</td>
+                          <td>@item.Articles?.Count()</td>
+                                   <td>@item.IsNotDeleted</td>
+
+                                           <td><a href="~/Subject/GetSubjectById?id=@item.Id"><i class="fa fa-eye" aria-hidden="true"></i></a></td>
+
+
+
+                    </tr>
+
+    }
+</table>
+
+

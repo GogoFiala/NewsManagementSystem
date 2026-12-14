@@ -1,0 +1,26 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model Subject
+<form method="post" action="~/Subject/CreateSubject">
+  <fieldset>
+    <legend>Create New Subject</legend>
+    <div>
+      <label for="Name" class="form-label mt-4">Name</label>
+      <input type="text" class="form-control" id="Name"  placeholder="Enter  Name" name ="Name" value = "@Model.Name">
+    </div>
+    <div>
+    <label for="IsNotDeleted" class="form-label mt-4">Is Not Deleted</label>
+    <input type="checkbox" id="IsNotDeleted" name="IsNotDeleted" @(Model?.IsNotDeleted == true ? "checked" : "") />
+
+</div>
+      
+
+
+      <button type="submit" class="btn btn-primary mt-5">Submit</button>
+
+</form>
+
+
